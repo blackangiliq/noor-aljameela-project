@@ -1,0 +1,10 @@
+flowchart TD
+    A[(testdata<br/>faces · plates · numbers)] --> B[لكل صورة]
+    B --> C[قراءة الإجابة الصحيحة<br/>labels/*.txt]
+    B --> D[تشغيل الكاشف<br/>Detections]
+    C & D --> E{"IoU ≥ 0.5 ؟<br/>التقاطع ÷ الاتحاد"}
+    E -- نعم --> F["TP ✔<br/>وجدنا الشيء الصحيح"]
+    E -- لا --> G["FP ✘<br/>أخفينا شيئاً خطأ"]
+    C --> H["FN ✘<br/>إجابة صحيحة لم نجدها"]
+    F & G & H --> I["Precision = TP ÷ (TP+FP)<br/>Recall = TP ÷ (TP+FN)<br/>F1 = 2·P·R ÷ (P+R)<br/>Accuracy = TP ÷ (TP+FP+FN)"]
+    I --> J[/results/evaluation_report.md<br/>evaluation.csv · evaluation_chart.png/]

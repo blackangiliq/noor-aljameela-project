@@ -1,0 +1,27 @@
+flowchart TB
+    U(["👤 المستخدم<br/>User"]) --> UI
+
+    subgraph APP["SmartDeID — تطبيق Windows · C# .NET 8"]
+        UI["الواجهة الرسومية<br/>MainForm"]
+        PIPE["خط المعالجة<br/>AnonymizationPipeline"]
+        subgraph AI["طبقة الذكاء الاصطناعي — AI Layer · ONNX Runtime"]
+            direction LR
+            G["YOLO26x<br/>كل الأجسام · 80 فئة"]
+            F["YOLO26m-face<br/>الوجوه"]
+            P["YOLO11x-plate<br/>لوحات السيارات"]
+            O["Tesseract OCR<br/>الأرقام الحساسة"]
+        end
+        AN["الإخفاء — Anonymizer<br/>Blur · Pixelate · Black box"]
+        EV["التقييم — Evaluator<br/>Accuracy · Precision · Recall · F1"]
+    end
+
+    M[("models/<br/>ملفات ONNX + tessdata")]
+    T[("testdata/<br/>صور + إجابات صحيحة")]
+    OUT[/"صورة آمنة بعد إلغاء الهوية"/]
+    REP[/"results/<br/>تقرير + جدول + رسم بياني"/]
+
+    UI --> PIPE --> AI
+    AI --> AN --> OUT
+    M -.-> AI
+    UI --> EV
+    T --> EV --> REP

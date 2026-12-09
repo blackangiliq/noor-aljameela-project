@@ -1,0 +1,15 @@
+# Build output
+bin/
+obj/
+.vs/
+*.user
+
+# Large model files (downloaded automatically from the GitHub release "models-v1")
+models/*.onnx
+*.part
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
+__pycache__/

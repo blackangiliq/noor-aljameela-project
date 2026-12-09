@@ -1,0 +1,5 @@
+01_bus: objects=5 sensitive=2 [face 83%, face 80%] time=8.43s
+02_street: objects=9 sensitive=1 [license_plate 53%] time=8.98s
+03_event: objects=9 sensitive=3 [face 83%, face 82%, face 79%] time=2.35s
+04_parking: objects=3 sensitive=1 [license_plate 78%] time=5.07s
+05_id_card: objects=0 sensitive=2 [id_number 96%, id_number 95%] time=2.59s

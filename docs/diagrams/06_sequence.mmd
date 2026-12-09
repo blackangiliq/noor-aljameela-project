@@ -1,0 +1,22 @@
+sequenceDiagram
+    actor U as المستخدم
+    participant UI as MainForm
+    participant P as AnonymizationPipeline
+    participant Y as YoloDetector ×3
+    participant O as SensitiveNumberDetector
+    participant A as Anonymizer
+    U->>UI: فتح صورة
+    UI->>P: Run(image, options)
+    P->>Y: General.Detect → كل الأجسام
+    Y-->>P: person, car, bus ...
+    P->>Y: Faces.Detect → الوجوه
+    Y-->>P: face ×n
+    P->>Y: Plates.Detect على الصورة + داخل كل سيارة
+    Y-->>P: license_plate ×n
+    P->>O: Detect → قراءة النص
+    O-->>P: id_number ×n
+    P->>A: Hide(image, sensitive, method)
+    A-->>P: الصورة الآمنة
+    P-->>UI: PipelineResult
+    UI-->>U: عرض قبل/بعد + التقرير
+    U->>UI: حفظ النتيجة

@@ -1,0 +1,63 @@
+classDiagram
+    class MainForm {
+        +LoadModelsAsync()
+        +OpenImageAsync(path)
+        +RunAsync()
+        +RunEvaluationAsync()
+    }
+    class AnonymizationPipeline {
+        +YoloDetector General
+        +YoloDetector Faces
+        +YoloDetector Plates
+        +SensitiveNumberDetector Numbers
+        +Run(image, options) PipelineResult
+        +DetectFaces(image, conf)
+        +DetectPlates(image, conf)
+        +DetectNumbers(image)
+    }
+    class YoloDetector {
+        +string Name
+        +string[] ClassNames
+        +Detect(image, minConfidence) List~Detection~
+    }
+    class SensitiveNumberDetector {
+        +int MinDigits = 8
+        +Detect(image) List~Detection~
+    }
+    class Anonymizer {
+        +Hide(image, targets, method) Bitmap
+    }
+    class Evaluator {
+        +Evaluate(category, folder, detect) EvalResult
+        +IoU(a, b) float
+    }
+    class Detection {
+        +string Label
+        +float Confidence
+        +RectangleF Box
+        +string Source
+    }
+    class EvalResult {
+        +int TP
+        +int FP
+        +int FN
+        +Accuracy
+        +Precision
+        +Recall
+        +F1
+    }
+    class HideMethod {
+        <<enumeration>>
+        Blur
+        Pixelate
+        BlackBox
+    }
+    MainForm --> AnonymizationPipeline
+    MainForm --> Evaluator
+    AnonymizationPipeline *-- YoloDetector
+    AnonymizationPipeline *-- SensitiveNumberDetector
+    AnonymizationPipeline ..> Anonymizer
+    YoloDetector ..> Detection
+    SensitiveNumberDetector ..> Detection
+    Anonymizer ..> HideMethod
+    Evaluator ..> EvalResult
