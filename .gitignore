@@ -13,3 +13,6 @@ Thumbs.db
 .DS_Store
 .vscode/
 __pycache__/
+
+# Self-contained builds (see README section 9)
+publish/

@@ -9,6 +9,8 @@
 |:---:|:---:|
 | ![](docs/images/01_bus_1_detected.jpg) | ![](docs/images/01_bus_2_anonymized.jpg) |
 
+⬇️ **تحميل البرنامج الجاهز للتشغيل (Windows، بدون تثبيت):** [صفحة الإصدار v1.0.0](../../releases/latest). حمّل `SmartDeID-v1.0.0-win-x64-full.zip`، فك الضغط، وشغّل `SmartDeID.exe`.
+
 📄 **التقرير الكامل (الفصول الخمسة):** [docs/REPORT.md](docs/REPORT.md)
 
 ---
@@ -304,13 +306,30 @@ flowchart LR
 
 ## 9. طريقة التشغيل
 
-### المتطلبات
+### الطريقة الأسهل: النسخة الجاهزة (بدون برمجة)
+
+من صفحة **[Releases](../../releases/latest)** حمّل أحد الملفين:
+
+| الملف | الحجم | متى تختاره |
+|---|---|---|
+| **`SmartDeID-v1.0.0-win-x64-full.zip`** | 525 MB | **موصى به للمناقشة والعرض**: فيه كل النماذج، ويعمل **بدون إنترنت** |
+| `SmartDeID-v1.0.0-win-x64.zip` | 102 MB | نسخة خفيفة: تحمّل النماذج تلقائياً عند أول تشغيل |
+
+1. فك الضغط (Extract All)
+2. شغّل **`SmartDeID.exe`**
+3. إذا ظهرت رسالة Windows SmartScreen: اضغط **More info** ثم **Run anyway** (البرنامج غير موقّع رقمياً)
+
+لا تحتاج تثبيت .NET ولا Visual Studio، فكل ما يلزم موجود داخل المجلد.
+
+### من الكود المصدري (للمطورين)
+
+**المتطلبات:**
 - Windows 10 أو 11 (64-bit)
 - [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) أو Visual Studio 2022
 - إنترنت **مرة واحدة فقط** لتحميل النماذج (حوالي 540 MB)
 - لا يحتاج كرت شاشة (GPU)، يعمل على المعالج العادي
 
-### الخطوات
+**الخطوات:**
 
 ```powershell
 git clone https://github.com/blackangiliq/noor-aljameela-project.git
@@ -332,6 +351,14 @@ dotnet run -c Release --project src/SmartDeID
 | `SmartDeID.exe --evaluate 0.35` | تقييم بدون واجهة عند حد ثقة معين، النتائج في `results/conf_0.35` |
 | `SmartDeID.exe --make-cards testdata/numbers 30` | صنع بطاقات تجريبية جديدة لاختبار الأرقام |
 | `SmartDeID.exe --make-docs` | إعادة صنع كل صور هذا الملف تلقائياً |
+
+**صنع نسخة جاهزة بنفسك** (مثل ملف الـ Release، لا تحتاج .NET على جهاز المستخدم):
+
+```powershell
+dotnet publish src/SmartDeID -c Release -r win-x64 --self-contained true -o publish/SmartDeID
+```
+
+ثم انسخ بجانب `SmartDeID.exe` المجلدات `models` و `samples` و `testdata`.
 
 ---
 
